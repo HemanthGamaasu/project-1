@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raithe Raju</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url(image.com/RR.jpg);
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+      margin-top:150px;
+      padding: 0;
+      text-align: center;
+      min-height: 100vh;
+      position: relative;
+    }
+    .main-header {
+      position: fixed;
+      z-index: 1;
+      padding: 15px;
+      width: 100%;
+      top: 0;
+      left: 0;
+      background: rgba(0, 128, 0, 0.8);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      margin: 0;
+
+
+    }
+    .main-footer{
+      position: fixed;
+      padding:10px;
+      width:100%;
+      bottom:0;
+      left: 0;
+      margin: 0;
+      background: rgba(233, 246, 115, 0.8);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+
+
+    }
+    
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 15% 40%, rgba(34, 139, 34, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 85% 60%, rgba(34, 139, 34, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      display:none;
+      padding: 25px;
+      position: relative;
+      z-index: 1;
+      width: 400px;
+      margin: 0 auto;
+      background: transparent;
+      border-radius: 10px;
+      box-shadow: 5px 4px 6px whitesmoke;
+      color: white;
+    }
+    .active {
+      display: block;
+    }
+
+    h2 {s
+      color:white;
+    }
+
+    input, button {
+      width: 60%;
+      padding: 10px;
+      margin: 10px 0;
+      align-self:center;
+      border-radius: 9px;
+    }
+
+    button {
+      background: rgb(7, 185, 82);
+      color: white;
+      border:whitesmoke;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    button:hover {
+      background: darkgreen;
+    }
+
+    .back-btn {
+      background: #0f0303;
+      width: 80px;
+    }
+
+    .card {
+      background: transparent;
+      border: 2px solid #228B22;
+      padding: 15px;
+      margin: 15px 0;
+      text-align: left;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      color: white;
+      
+    }
+
+    .apply-btn {
+      background: #007bff;
+    }
+
+    .content-box {
+      max-width: 1000px;
+      margin: 0 auto;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      background: transparent;
+      transform: translate(-50%, -50%);
+      overflow: none;
+      height: 400px;
+    }
+
+    .timer {
+      margin-top: 10px;
+      color: red;
+    }
+
+    .toggle-bar {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      right: 10px;
+      background: white;
+      border: 1px solid #ccc;
+      padding: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .toggle-bar button {
+      margin: 5px 0;
+      padding: 10px 20px;
+      background: transparent;
+      color: #daad1a;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+      border-radius: 10px;
+      box-shadow: 5px 4px 6px whitesmoke;
+    }
+
+    .toggle-bar button:hover {
+      background: darkgreen;
+    }
+
+    .menu-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: transparent;
+      color: white;
+      border: none;
+      padding: 5px;
+      cursor: pointer;
+      font-size: 18px;
+      width: 40px;
+      height: 40px;
+    }
+
+    .menu-btn:hover {
+      background: darkgreen;
+    }
+
+    /* Order button (search results) */
+    .order-btn {
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      background: orange;
+      color: black;
+      font-weight: bold;
+      border-radius: 6px;
+      padding: 6px 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    #farmerWelcome, #industryWelcome {
+      font-size: 18px;
+      color: green;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .language-selector {
+      display: none;
+      position: fixed;
+      top: 180px;
+      right: 10px;
+      z-index: 100;
+      background: white;
+      padding: 8px 12px;
+      border-radius: 5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .language-selector button {
+      width: auto;
+      padding: 8px 15px;
+      margin: 0 5px;
+      background: #228B22;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .language-selector button.active {
+      background: darkgreen;
+    }
+
+    .language-selector button:hover {
+      background: darkgreen;
+    }
+
+    .language-page {
+      text-align: center;
+      padding: 40px 25px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .language-page h1 {
+      color: green;
+      font-size: 36px;
+      margin-bottom: 30px;
+    }
+
+    .language-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .language-btn {
+      padding: 10px;
+      font-size: 18px;
+      background: #228B22;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .language-btn:hover {
+      background: darkgreen;
+      transform: scale(1.05);
+    }
+    
+  </style>
+</head>
+
+<body>
+  <header class="main-header">
+    <nav>
+      <h1 id="headerTitle">Raithe Raju</h1>
+    </nav>
+  </header>
+
+  <main>
+
+<!-- LANGUAGE SELECTION PAGE - FIRST PAGE -->
+<div class="page active" id="languagePage">
+  <div class="language-page">
+    <h2 id="selectLanguageText"><b>Select Language</b></h2>
+    <div class="language-buttons">
+      <button class="language-btn" onclick="selectLanguageAndProceed('en')"><h3>English</h3></button>
+      <button class="language-btn" onclick="selectLanguageAndProceed('te')"><h3>తెలుగు</h3></button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 1: USER TYPE -->
+<div class="page" id="page1">
+  <h2><em>Select User Type</em></h2>
+  <button onclick="selectUser('farmer')">Farmer</button>
+  <button onclick="selectUser('industry')">Industry</button><br>
+  <button class="back-btn" onclick="showPage('languagePage')">Back</button>
+  
+</div>
+
+<!-- PAGE 2: FARMER LOGIN -->
+<div class="page" id="farmerLogin">
+  
+  <h2>Farmer Login</h2>
+  <label for="fName" id="labelName" data-i18n="nameLabel">Name:</label>
+  <input type="text" id="fName" placeholder="Farmer Name" data-i18n="enterName"><br>
+    <label for="fPhone" id="labelContact" data-i18n="phoneLabel">contact:</label>
+  <input type="tel" id="fPhone" placeholder="Phone Number" maxlength="10" minlength="10" data-i18n="enterPhone"><br>
+  <label for="fLocation" id="labelLocation" data-i18n="locationLabel">Location:</label>
+  <input  type="text" id="fLocation" placeholder="Village / District" data-i18n="selectLocation"><br>
+  
+  <button id="sendOtpBtn" data-i18n="sendOTP" onclick="sendOTP()">Send OTP</button><br>
+  <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+<div class="page" id="otpPage">
+  <h2 id="otpVerifHeading">OTP Verification</h2>
+  <input id="otpInput" placeholder="Enter OTP">
+  <button onclick="verifyOTP()">Verify OTP</button>
+  <button id="resendBtn" onclick="resendOTP()" disabled>Resend OTP</button>
+  <div class="timer" id="timerText"></div><br>
+  <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+
+<!-- PAGE 3: FARMER DASHBOARD -->
+<div class="page" id="farmerDashboard">
+  <div id="farmerWelcome"></div>
+  <h2 id="dashboardHeading">Farmer Dashboard</h2>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <div class="toggle-bar" id="toggleBar">
+    <button id="viewProfileBtn" onclick="showPage('profilePage')">View Profile</button>
+    <button id="uploadedCropsBtn" onclick="showPage('cropListPage')">Uploaded Crops</button>
+    <button id="ordersBtn" data-i18n="orders" onclick="showPage('orderPage')">Orders</button>
+  </div>
+  <button id="uploadCropBtn" onclick="showPage('cropPage')">Upload Crop Details</button>
+  <button id="governmentSchemesBtn" onclick="showPage('schemePage')">Government Schemes</button><br>
+  <button class="back-btn" onclick="showPage('page1')"> Back</button>
+</div>
+
+<div class="page" id="cropPage">
+  
+  <h2 id="uploadCropHeading">Upload Crop Details</h2>
+  <label for="cropName" id="labelCropName">Crop Name:</label>
+  <input type="text" id="cropName" placeholder="Crop Name"><br>
+   <label for="croptype" id="labelCropType">Crop Type:</label>
+  <input type="text"id="cropType" placeholder="Crop Type"><br>
+   <label for="cropQty" id="labelQuantity">Quantity:</label>
+  <input type="text"id="cropQty" placeholder="Quantity (kg)"><br>
+   <label for="cropPrice" id="labelPrice">Price(kg):</label>
+  <input  type="number"id="cropPrice" placeholder="Price per kg"><br>
+  <button class="back-btn" onclick="goBack()">Back</button>
+  <button onclick="saveCrop()">Submit</button>
+  
+  
+</div>
+
+<!-- PAGE 5: GOVERNMENT SCHEMES -->
+<div class="page" id="schemePage">
+ 
+  <h2 id="schemesHeading">Available Government Schemes</h2>
+  <input id="schemeSearch" placeholder="Search schemes..." onkeyup="filterSchemes()">
+
+  <div id="schemesContainer">
+  <div class="card">
+    <h3 id="scheme1Name">PM-KISAN Scheme</h3>
+    <p id="scheme1Elig"><b id="eligLabel">Eligibility:</b> <span id="scheme1EligText">Small & marginal farmers</span></p>
+
+    <p id="scheme1Ben"><b id="benLabel">Benefit:</b> <span id="scheme1BenText">₹6000 per year</span></p>
+    <p id="scheme1App"><b id="appLabel">Application:</b> <span id="scheme1AppText">Jan 1 – Dec 31</span></p>
+    <button class="apply-btn" id="applyBtn1" onclick="applyScheme('PM-KISAN')">Apply</button>
+  </div>
+
+  <div class="card">
+    <h3 id="scheme2Name">Crop Insurance (PMFBY)</h3>
+    <p id="scheme2Elig"><b>Eligibility:</b> <span id="scheme2EligText">Farmers with land records</span></p>
+    <p id="scheme2Ben"><b>Benefit:</b> <span id="scheme2BenText">Crop loss compensation</span></p>
+    <p id="scheme2App"><b>Application:</b> <span id="scheme2AppText">Jun 1 – Jul 31</span></p>
+    <button class="apply-btn" id="applyBtn2" onclick="applyScheme('PMFBY')">Apply</button>
+  </div>
+
+  <div class="card">
+    <h3 id="scheme3Name">Soil Health Card Scheme</h3>
+    <p id="scheme3Elig"><b>Eligibility:</b> <span id="scheme3EligText">All farmers</span></p>
+    <p id="scheme3Ben"><b>Benefit:</b> <span id="scheme3BenText">Soil quality report</span></p>
+    <p id="scheme3App"><b>Application:</b> <span id="scheme3AppText">Open All Year</span></p>
+    <button class="apply-btn" id="applyBtn3" onclick="applyScheme('Soil Health Card')">Apply</button>
+     <button class="back-btn" id="schemeBackBtn" onclick="goBack()">Back</button>
+  </div>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="industryPage">
+  
+  <h2 id="industryLoginHeading">Industry Login</h2>
+   <label for="iName" id="labelIndustryName" data-i18n="industryName">Industry Name:</label>
+  <input type="text" id="iName" placeholder="Industry Name" data-i18n="industryName"><br>
+   <label for="iPhone" id="labelIndustryPhone" data-i18n="industryPhone">Contact:</label>
+  <input type="tel" id="iPhone" placeholder="Contact Number" maxlength="10" minlength="10" data-i18n="industryPhone"><br>
+  
+  
+  <button id="sendIndustryOtpBtn" data-i18n="sendOTP" onclick="sendIndustryOTP()">Send OTP</button>
+</div>
+
+<div class="page" id="industryOtpPage">
+  <h2 id="industryOtpHeading">OTP Verification</h2>
+  <input id="industryOtpInput" placeholder="Enter OTP">
+  <button onclick="verifyIndustryOTP()">Verify OTP</button>
+  <button id="industryResendBtn" onclick="resendIndustryOTP()" disabled>Resend OTP</button>
+  <div class="timer" id="industryTimerText"></div><br>
+  <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+  
+
+
+<!-- PAGE 6 -->
+<div class="page" id="searchPage">
+  <div id="industryWelcome"></div>
+  <h2 id="searchHeading">Search Crops</h2>
+  <button class="back-btn" onclick="showPage('page1')">Back</button>
+  <button onclick="showPage('industryOrders')">My Orders</button>
+
+  <input id="searchInput" placeholder="Search Crop Name" data-i18n="search" onkeyup="searchCrop()">
+  <div id="results"></div>
+</div>
+
+<!-- PAGE 7: PROFILE PAGE -->
+<div class="page" id="profilePage">
+  
+  <h2 id="profileHeading">Your Profile</h2>
+  <div class="card">
+    <p><strong id="nameLabel">Name:</strong> <span id="profileName">-</span></p>
+    <p><strong id="phoneLabel">Phone:</strong> <span id="profilePhone">-</span></p>
+    <p><strong id="locationLabel">Location:</strong> <span id="profileLocation">-</span></p>
+    <button class="back-btn" onclick="goBack()">Back</button>
+  </div>
+</div>
+
+<!-- PAGE 8: UPLOADED CROPS PAGE -->
+<div class="page" id="cropListPage">
+  
+  <h2 id="cropListHeading">Your Uploaded Crops</h2>
+  <div id="savedCropsList"></div>
+  <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+
+<!-- ORDERS PAGE (Farmer) -->
+<div class="page" id="orderPage">
+  <h2 data-i18n="orders">Orders Received</h2>
+  <div id="orderBox"></div>
+  <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+
+<!-- ORDERS PAGE (Industry) -->
+<div class="page" id="industryOrders">
+  <h2 data-i18n="orders">My Orders</h2>
+  <div id="industryOrderBox"></div>
+  <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+</main></nav>
+<footer class="main-footer">For any help contact:0123456789
+</footer>
+<script>
+  let historyStack = [];
+  let generatedOTP = "";
+  let timer = null;
+  let timeLeft = 30;
+  let currentFarmer = null;
+  let currentIndustry = null;
+  let industryGeneratedOTP = "";
+  let industryTimer = null;
+  let industryTimeLeft = 30;
+
+  function showPage(id) {
+    let current = document.querySelector('.page.active');
+    if (current) {
+      historyStack.push(current.id);
+      current.classList.remove('active');
+    }
+    document.getElementById(id).classList.add('active');
+    if (id === 'searchPage') searchCrop();
+    if (id === 'profilePage') {
+      if (currentFarmer) {
+        document.getElementById('profileName').textContent = currentFarmer.name;
+        document.getElementById('profilePhone').textContent = currentFarmer.phone;
+        document.getElementById('profileLocation').textContent = currentFarmer.location;
+      }
+    }
+    if (id === 'cropListPage') displaySavedCropsList();
+    if (id === 'orderPage') displayOrders();
+    if (id === 'industryOrders') displayIndustryOrders();
+    if (id === 'farmerDashboard' && currentFarmer) {
+      const currentLang = localStorage.getItem('language') || 'en';
+      const welcomeText = currentLang === 'te' 
+        ? `${currentFarmer.name}! కు రైతే రాజుకు స్వాగతం` 
+        : `Welcome ${currentFarmer.name}! to The Raithe Raju`;
+      document.getElementById('farmerWelcome').innerText = welcomeText;
+    }
+    if (id === 'searchPage' && currentIndustry) {
+      const currentLang = localStorage.getItem('language') || 'en';
+      const welcomeText = currentLang === 'te' 
+        ? `${currentIndustry.name}! కు రైతే రాజుకు స్వాగతం` 
+        : `Welcome ${currentIndustry.name}! to The Raithe Raju`;
+      document.getElementById('industryWelcome').innerText = welcomeText;
+    }
+  }
+
+  function goBack() {
+    if (historyStack.length === 0) return;
+    let prev = historyStack.pop();
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(prev).classList.add('active');
+  }
+
+  function selectUser(type) {
+    if (type === 'farmer') showPage('farmerLogin');
+    else showPage('industryPage');
+  }
+
+  function farmerDashboard() {
+    if (!fName.value || !fPhone.value || !fLocation.value) {
+      alert("Please fill all details");
+      return;
+    }
+    showPage('farmerDashboard');
+  }
+  function generateOTP() { return String(Math.floor(1000 + Math.random()*9000)); }
+
+  function startTimer() {
+    clearInterval(timer);
+    timeLeft=30;
+    updateTimer();
+    timer = setInterval(()=>{
+      timeLeft--;
+      updateTimer();
+      if(timeLeft<=0){ clearInterval(timer); document.getElementById('resendBtn').disabled=false; }
+    },1000);
+  }
+
+  function updateTimer() { document.getElementById('timerText').innerText = timeLeft>0?`OTP expires in ${timeLeft}s`:"OTP expired. Resend OTP."; }
+
+  function sendOTP() {
+    let name=document.getElementById('fName').value.trim();
+    let phone=document.getElementById('fPhone').value.trim();
+    let location=document.getElementById('fLocation').value.trim();
+    if(!name||!phone||!location){ alert("Please enter all details"); return; }
+    generatedOTP = generateOTP();
+    alert("Your OTP is: "+generatedOTP);
+    document.getElementById('otpInput').value="";
+    document.getElementById('resendBtn').disabled=true;
+    startTimer();
+    historyStack.push('farmerLogin');
+    showPage('otpPage');
+  }
+
+  function resendOTP() {
+    generatedOTP = generateOTP();
+    alert("Your new OTP is: "+generatedOTP);
+    document.getElementById('otpInput').value="";
+    document.getElementById('resendBtn').disabled=true;
+    startTimer();
+  }
+
+  function verifyOTP() {
+    let otp = document.getElementById('otpInput').value.trim();
+    if(timeLeft<=0){ alert("OTP expired, please resend"); return; }
+    if(otp === generatedOTP){ 
+      clearInterval(timer); 
+      currentFarmer = {
+        name: document.getElementById('fName').value,
+        phone: document.getElementById('fPhone').value,
+        location: document.getElementById('fLocation').value
+      };
+      historyStack.push('otpPage'); 
+      showPage('farmerDashboard'); 
+    }
+    else{ alert("Incorrect OTP"); }
+  }
+
+  function startIndustryTimer() {
+    clearInterval(industryTimer);
+    industryTimeLeft = 30;
+    updateIndustryTimer();
+    industryTimer = setInterval(() => {
+      industryTimeLeft--;
+      updateIndustryTimer();
+      if (industryTimeLeft <= 0) { 
+        clearInterval(industryTimer); 
+        document.getElementById('industryResendBtn').disabled = false; 
+      }
+    }, 1000);
+  }
+
+  function updateIndustryTimer() { 
+    document.getElementById('industryTimerText').innerText = industryTimeLeft > 0 ? `OTP expires in ${industryTimeLeft}s` : "OTP expired. Resend OTP."; 
+  }
+
+  function sendIndustryOTP() {
+    let name = document.getElementById('iName').value.trim();
+    let phone = document.getElementById('iPhone').value.trim();
+    if (!name || !phone) { alert("Please enter all details"); return; }
+    industryGeneratedOTP = generateOTP();
+    alert("Your OTP is: " + industryGeneratedOTP);
+    document.getElementById('industryOtpInput').value = "";
+    document.getElementById('industryResendBtn').disabled = true;
+    startIndustryTimer();
+    historyStack.push('industryPage');
+    showPage('industryOtpPage');
+  }
+
+  function resendIndustryOTP() {
+    industryGeneratedOTP = generateOTP();
+    alert("Your new OTP is: " + industryGeneratedOTP);
+    document.getElementById('industryOtpInput').value = "";
+    document.getElementById('industryResendBtn').disabled = true;
+    startIndustryTimer();
+  }
+
+  function verifyIndustryOTP() {
+    let otp = document.getElementById('industryOtpInput').value.trim();
+    if (industryTimeLeft <= 0) { alert("OTP expired, please resend"); return; }
+    if (otp === industryGeneratedOTP) { 
+      clearInterval(industryTimer); 
+      currentIndustry = {
+        name: document.getElementById('iName').value,
+        phone: document.getElementById('iPhone').value
+      };
+      showPage('searchPage'); 
+    }
+    else { alert("Incorrect OTP"); }
+  }
+
+  function saveCrop() {
+    if (!cropName.value.trim() || !cropType.value.trim() || !cropQty.value.trim() || !cropPrice.value.trim()) {
+      const currentLang = localStorage.getItem('language') || 'en';
+      const message = translations[currentLang]['cropRequired'];
+      alert(message);
+      return;
+    }
+    let crops = JSON.parse(localStorage.getItem("crops")) || [];
+    crops.push({
+      farmer: {
+        name: document.getElementById('fName').value,
+        phone: document.getElementById('fPhone').value,
+        location: document.getElementById('fLocation').value
+      },
+      crop: cropName.value,
+      type: cropType.value,
+      qty: cropQty.value,
+      price: cropPrice.value
+    });
+    localStorage.setItem("crops", JSON.stringify(crops));
+    const currentLang = localStorage.getItem('language') || 'en';
+    const message = translations[currentLang]['cropAdded'];
+    alert(message);
+    showPage('farmerDashboard');
+  }
+
+  function applyScheme(name) {
+    let links = {
+      'PM-KISAN': 'https://pmkisan.gov.in/',
+      'PMFBY': 'https://pmfby.gov.in/',
+      'Soil Health Card': 'https://soilhealth.dac.gov.in/'
+    };
+    if (links[name]) {
+      window.open(links[name], '_blank');
+    } else {
+      alert("Official link not available for " + name);
+    }
+  }
+  function goToSearch() {
+    showPage('searchPage');
+  }
+
+  function toggleMenu() {
+    let bar = document.getElementById('toggleBar');
+    bar.style.display = bar.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function displaySavedCropsList() {
+    let crops = JSON.parse(localStorage.getItem("crops")) || [];
+    let farmerCrops = crops.filter(c => c.farmer.name === currentFarmer.name && c.farmer.phone === currentFarmer.phone);
+    let html = "";
+    farmerCrops.forEach(c => {
+      html += `<div class="card"><h3>${c.crop}</h3><p>Type: ${c.type}</p><p>Quantity: ${c.qty} kg</p><p>Price: ₹${c.price}</p></div>`;
+    });
+    document.getElementById('savedCropsList').innerHTML = html || "No crops uploaded yet.";
+  }
+
+  function filterSchemes() {
+    let key = document.getElementById('schemeSearch').value.toLowerCase();
+    let cards = document.querySelectorAll('#schemesContainer .card');
+    cards.forEach(card => {
+      let title = card.querySelector('h3').textContent.toLowerCase();
+      if (title.includes(key)) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  function searchCrop() {
+    let crops = JSON.parse(localStorage.getItem("crops")) || [];
+    let key = searchInput.value.toLowerCase();
+    let results = crops.filter(c => c.crop.toLowerCase().includes(key));
+
+    let html = "";
+    const lang = localStorage.getItem('language') || 'en';
+    const orderLabel = (translations[lang] && translations[lang]['order']) ? translations[lang]['order'] : 'Order';
+    results.forEach(c => {
+      html += `
+        <div class="card" style="position:relative;">
+          ${currentIndustry ? `<button class="order-btn" onclick="placeOrder('${c.farmer.phone}','${c.crop}','${c.type}','${c.qty}','${c.price}')">${orderLabel}</button>` : ''}
+          <h3>${c.crop}</h3>
+          <p>Type: ${c.type}</p>
+          <p>Quantity: ${c.qty} kg</p>
+          <p>Price: ₹${c.price}</p>
+          <p>Farmer: ${c.farmer.name}</p>
+          <p>Phone: ${c.farmer.phone}</p>
+          <p>Location: ${c.farmer.location}</p>
+        </div>
+        `;
+    });
+
+    document.getElementById("results").innerHTML = html || "No crops found";
+  }
+
+  function placeOrder(farmerPhone, cropName, type, qty, price) {
+    if (!currentIndustry || !currentIndustry.name) { alert('Please login as Industry to place orders'); return; }
+    let crops = JSON.parse(localStorage.getItem('crops')) || [];
+    // try to fetch farmer details from crops list
+    let farmer = crops.find(c => c.farmer.phone === farmerPhone && c.crop === cropName);
+    let farmerName = farmer ? farmer.farmer.name : '';
+    let farmerLocation = farmer ? farmer.farmer.location : '';
+
+    let orders = JSON.parse(localStorage.getItem('orders')) || [];
+    orders.push({
+      id: Date.now(),
+      farmerPhone: farmerPhone,
+      farmerName: farmerName,
+      farmerLocation: farmerLocation,
+      crop: cropName,
+      type: type,
+      qty: qty,
+      price: price,
+      industry: currentIndustry.name,
+      status: 'Pending',
+      date: new Date().toLocaleString(),
+      timestamp: Date.now()
+    });
+    localStorage.setItem('orders', JSON.stringify(orders));
+    alert('Order placed!');
+  }
+
+  function displayOrders() {
+    let orders = JSON.parse(localStorage.getItem('orders')) || [];
+    if (!currentFarmer) { document.getElementById('orderBox').innerHTML = 'Please login as a farmer to view orders.'; return; }
+    let mine = orders.filter(o => o.farmerPhone === currentFarmer.phone).sort((a,b)=>b.timestamp - a.timestamp);
+    const lang = localStorage.getItem('language') || 'en';
+    document.getElementById('orderBox').innerHTML = mine.length ? mine.map(o=>`
+      <div class="card"><h3>${o.crop}</h3><p>Type: ${o.type}</p><p>Qty: ${o.qty}</p><p>Price: ₹${o.price}</p><p>Industry: ${o.industry}</p><p>Status: ${o.status}</p><p>Date: ${o.date}</p><p>${translations[lang]['from'] || 'From:'} ${o.farmerName || 'N/A'} (${o.farmerPhone})</p><p>${translations[lang]['locationLabel'] || 'Location:'} ${o.farmerLocation || 'N/A'}</p></div>
+    `).join('') : (translations[lang]['noData'] || 'No Orders');
+  }
+
+  function displayIndustryOrders() {
+    let orders = JSON.parse(localStorage.getItem('orders')) || [];
+    if (!currentIndustry) { document.getElementById('industryOrderBox').innerHTML = 'Please login as an industry to view orders.'; return; }
+    let mine = orders.filter(o => o.industry === currentIndustry.name).sort((a,b)=>b.timestamp - a.timestamp);
+    const lang = localStorage.getItem('language') || 'en';
+    document.getElementById('industryOrderBox').innerHTML = mine.length ? mine.map(o=>`
+      <div class="card"><h3>${o.crop}</h3><p>Type: ${o.type}</p><p>Qty: ${o.qty}</p><p>Price: ₹${o.price}</p><p>${translations[lang]['from'] || 'Farmer:'} ${o.farmerName || 'N/A'} (${o.farmerPhone})</p><p>${translations[lang]['locationLabel'] || 'Location:'} ${o.farmerLocation || 'N/A'}</p><p>Status: ${o.status}</p><p>Date: ${o.date}</p></div>
+    `).join('') : (translations[lang]['noData'] || 'No Orders');
+  }
+
+  // Language Translations
+  const translations = {
+    en: {
+      raitheRaju: "Raithe Raju",
+      selectLanguage: "Select Language",
+      english: "English",
+      telugu: "తెలుగు",
+      selectUserType: "Select User Type",
+      farmer: "Farmer",
+      industry: "Industry",
+      farmerLogin: "Farmer Login",
+      industryLogin: "Industry Login",
+      name: "Name:",
+      contact: "contact:",
+      phone: "Phone Number",
+      location: "Location:",
+      enterPhone: "Enter phone number",
+      enterName: "Enter full name",
+      selectLocation: "Select your location",
+      sendOTP: "Send OTP",
+      back: "Back",
+      otpVerification: "OTP Verification",
+      enterOTP: "Enter OTP",
+      verifyOTP: "Verify OTP",
+      resendOTP: "Resend OTP",
+      farmerDashboard: "Farmer Dashboard",
+      viewProfile: "View Profile",
+      uploadedCrops: "Uploaded Crops",
+      uploadCropDetails: "Upload Crop Details",
+      governmentSchemes: "Available Government Schemes",
+      cropName: "Crop Name:",
+      cropType: "Crop Type:",
+      quantity: "Quantity:",
+      price: "Price(kg):",
+      submit: "Submit",
+      industryName: "Industry Name:",
+      industryPhone: "Contact:",
+      searchCrops: "Search Crops",
+      yourProfile: "Your Profile",
+      yourUploadedCrops: "Your Uploaded Crops",
+      profile: "Profile",
+      crops: "Crops",
+      menu: "Menu",
+      logout: "Logout",
+      uploadCrop: "Upload Crop",
+      scheme: "Scheme",
+      appliedSchemes: "Applied Schemes",
+      search: "Search Crop",
+      viewAllSchemes: "View All Schemes",
+      applyScheme: "Apply Scheme",
+      welcome: "Welcome",
+      orders: "Orders",
+      order: "Order",
+      from: "From:",
+      phoneRequired: "Phone number is required",
+      nameRequired: "Full name is required",
+      locationRequired: "Location is required",
+      cropTypeRequired: "Crop type is required",
+      quantityRequired: "Quantity is required",
+      priceRequired: "Price is required",
+      otpSent: "OTP sent to your phone",
+      otpVerified: "OTP verified successfully",
+      invalidOTP: "Invalid OTP",
+      cropAdded: "Crop details saved successfully!",
+      cropRequired: "Please fill all crop details before submitting.",
+      schemeApplied: "Scheme applied successfully",
+      noData: "No data available",
+      savedCrops: "Saved Crops",
+      eligibility: "Eligibility:",
+      benefit: "Benefit:",
+      application: "Application:",
+      apply: "Apply",
+      pmKisan: "PM-KISAN Scheme",
+      pmKisanEligibility: "Small & marginal farmers",
+      pmKisanBenefit: "₹6000 per year",
+      pmKisanApplication: "Jan 1 – Dec 31",
+      cropInsurance: "Crop Insurance (PMFBY)",
+      cropInsuranceEligibility: "Farmers with land records",
+      cropInsuranceBenefit: "Crop loss compensation",
+      cropInsuranceApplication: "Jun 1 – Jul 31",
+      soilHealthCard: "Soil Health Card Scheme",
+      soilHealthEligibility: "All farmers",
+      soilHealthBenefit: "Soil quality report",
+      soilHealthApplication: "Open All Year",
+      viewProfile: "View Profile",
+      uploadedCrops: "Uploaded Crops",
+      uploadCropDetails: "Upload Crop Details",
+      governmentSchemes: "Government Schemes",
+      nameLabel: "Name:",
+      phoneLabel: "Phone:",
+      locationLabel: "Location:"
+    },
+    te: {
+      raitheRaju: "రైతే రాజు",
+      selectLanguage: "భాష ఎంచుకోండి",
+      english: "ఆంగ్లం",
+      telugu: "తెలుగు",
+      selectUserType: "వినియోగదారు రకాన్ని ఎంచుకోండి",
+      farmer: "రైతు",
+      industry: "పరిశ్రమ",
+      farmerLogin: "రైతు ప్రవేశం",
+      industryLogin: "పరిశ్రమ ప్రవేశం",
+      name: "పేరు:",
+      contact: "సంప్రదించండి:",
+      phone: "ఫోన్ నంబర్",
+      location: "స్థానం:",
+      enterPhone: "ఫోన్ నంబర్ నమోదు చేయండి",
+      enterName: "పూర్తి పేరు నమోదు చేయండి",
+      selectLocation: "మీ స్థానాన్ని ఎంచుకోండి",
+      sendOTP: "OTP పంపండి",
+      back: "వెనుకకు",
+      otpVerification: "OTP ధృవీకరణ",
+      enterOTP: "OTP నమోదు చేయండి",
+      verifyOTP: "OTP ధృవీకరించండి",
+      resendOTP: "OTP ను మళ్లీ పంపండి",
+      farmerDashboard: "రైతు డాష్‌బోర్డ్",
+      viewProfile: "ప్రొఫైల్ చూడండి",
+      uploadedCrops: "అప్‌లోడ్ చేసిన పంటలు",
+      uploadCropDetails: "పంట వివరాలను అప్‌లోడ్ చేయండి",
+      governmentSchemes: "అందుబాటులో ఉన్న ప్రభుత్వ పథకాలు",
+      cropName: "పంట పేరు:",
+      cropType: "పంట రకం:",
+      quantity: "పరిమాణం:",
+      price: "ధర(కిలో):",
+      submit: "సమర్పించండి",
+      industryName: "పరిశ్రమ పేరు:",
+      industryPhone: "సంప్రదించండి:",
+      searchCrops: "పంటను శోధించండి",
+      yourProfile: "మీ ప్రొఫైల్",
+      yourUploadedCrops: "మీ అప్‌లోడ్ చేసిన పంటలు",
+      profile: "ప్రొఫైల్",
+      crops: "పంటలు",
+      menu: "మెనూ",
+      logout: "లాగ్ out",
+      uploadCrop: "పంట అప్‌లోడ్ చేయండి",
+      scheme: "పథకం",
+      appliedSchemes: "అన్వయించిన పథకాలు",
+      search: "శోధించండి",
+      viewAllSchemes: "అన్ని పథకాలను చూడండి",
+      applyScheme: "పథకాన్ని ఆవర్తించండి",
+      welcome: "స్వాగతం",
+      orders: "ఆర్డర్లు",
+      order: "ఆర్డర్",
+      from: "నుండి:",
+      phoneRequired: "ఫోన్ నంబర్ అవసరం",
+      nameRequired: "పూర్తి పేరు అవసరం",
+      locationRequired: "స్థానం అవసరం",
+      cropTypeRequired: "పంట రకం అవసరం",
+      quantityRequired: "పరిమాణం అవసరం",
+      priceRequired: "ధర అవసరం",
+      otpSent: "OTP మీ ఫోన్‌కు పంపబడింది",
+      otpVerified: "OTP విజయవంతంగా ధృవీకరించబడింది",
+      invalidOTP: "చెల్లని OTP",
+      cropAdded: "పంట వివరాలు విజయవంతంగా సేవ్ చేయబడ్డాయి!",
+      cropRequired: "సమర్పించే ముందు అన్ని పంట వివరాలను నింపండి.",
+      schemeApplied: "పథకం విజయవంతంగా ఆవర్తించబడింది",
+      noData: "డేటా అందుబాటులో లేదు",
+      savedCrops: "సేవ్ చేసిన పంటలు",
+      eligibility: "అర్హత:",
+      benefit: "ప్రయోజనం:",
+      application: "ఆవేదన:",
+      apply: "ఆవర్తించండి",
+      pmKisan: "ప్రధానమంత్రి కిసాన్ సమ్మాన్ నిధి",
+      pmKisanEligibility: "చిన్న మరియు ఉపాంత రైతులు",
+      pmKisanBenefit: "సంవత్సరానికి ₹6000",
+      pmKisanApplication: "జనవరి 1 - డిసెంబర్ 31",
+      cropInsurance: "పంట విమా (PMFBY)",
+      cropInsuranceEligibility: "భూ రికార్డులు కలిగిన రైతులు",
+      cropInsuranceBenefit: "పంట నష్టం పరిహారం",
+      cropInsuranceApplication: "జూన్ 1 - జూలై 31",
+      soilHealthCard: "నేల ఆరోగ్య కార్డ్ స్కీమ్",
+      soilHealthEligibility: "అన్ని రైతులు",
+      soilHealthBenefit: "నేల నాణ్యత నివేదిక",
+      soilHealthApplication: "సంవత్సరమంతా తెరవబడ్డ",
+      viewProfile: "ప్రొఫైల్ చూడండి",
+      uploadedCrops: "అప్‌లోడ్ చేసిన పంటలు",
+      uploadCropDetails: "పంట వివరాలను అప్‌లోడ్ చేయండి",
+      governmentSchemes: "ప్రభుత్వ పథకాలు",
+      nameLabel: "పేరు:",
+      phoneLabel: "ఫోన్:",
+      locationLabel: "స్థానం:"
+    }
+  };
+
+  function setLanguage(lang) {
+    localStorage.setItem('language', lang);
+
+    // Preferred translation path: explicit data-i18n attributes
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (translations[lang] && translations[lang][key]) {
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+          el.placeholder = translations[lang][key];
+        } else {
+          el.textContent = translations[lang][key];
+        }
+      }
+    });
+
+    // Fallback: Translate by matching existing text (backwards compatibility)
+    const allElements = document.querySelectorAll('h1, h2, h3, p, label, button, div, span');
+    allElements.forEach(el => {
+      const text = el.textContent.trim();
+      // Check against all translation keys
+      for (const key in translations.en) {
+        if (text === translations.en[key] || text === translations.te[key]) {
+          el.textContent = translations[lang][key];
+          break;
+        }
+      }
+    });
+
+    // Translate specific scheme elements by ID
+    const schemeTranslations = {
+      'scheme1Name': 'pmKisan',
+      'scheme1EligText': 'pmKisanEligibility',
+      'scheme1BenText': 'pmKisanBenefit',
+      'scheme1AppText': 'pmKisanApplication',
+      'scheme2Name': 'cropInsurance',
+      'scheme2EligText': 'cropInsuranceEligibility',
+      'scheme2BenText': 'cropInsuranceBenefit',
+      'scheme2AppText': 'cropInsuranceApplication',
+      'scheme3Name': 'soilHealthCard',
+      'scheme3EligText': 'soilHealthEligibility',
+      'scheme3BenText': 'soilHealthBenefit',
+      'scheme3AppText': 'soilHealthApplication',
+      'eligLabel': 'eligibility',
+      'benLabel': 'benefit',
+      'appLabel': 'application',
+      'headerTitle': 'raitheRaju',
+      'applyBtn1': 'apply',
+      'applyBtn2': 'apply',
+      'applyBtn3': 'apply',
+      'schemeBackBtn': 'back',
+      'viewProfileBtn': 'viewProfile',
+      'uploadedCropsBtn': 'uploadedCrops',
+      'uploadCropBtn': 'uploadCropDetails',
+      'governmentSchemesBtn': 'governmentSchemes',
+      'ordersBtn': 'orders',
+      'nameLabel': 'nameLabel',
+      'phoneLabel': 'phoneLabel',
+      'locationLabel': 'locationLabel'
+    };
+
+    for (const elementId in schemeTranslations) {
+      const element = document.getElementById(elementId);
+      if (element) {
+        const translationKey = schemeTranslations[elementId];
+        if (translations[lang][translationKey]) {
+          element.textContent = translations[lang][translationKey];
+        }
+      }
+    }
+
+    // Translate input placeholders (legacy matching)
+    const inputs = document.querySelectorAll('input[type="text"], input[type="tel"], input[type="number"]');
+    inputs.forEach(input => {
+      for (const key in translations.en) {
+        if (input.placeholder === translations.en[key] || input.placeholder === translations.te[key]) {
+          input.placeholder = translations[lang][key];
+          break;
+        }
+      }
+    });
+
+    // Refresh dynamic pages so translated labels inside them update immediately
+    if (document.getElementById('orderPage') && document.getElementById('orderPage').classList.contains('active')) displayOrders();
+    if (document.getElementById('industryOrders') && document.getElementById('industryOrders').classList.contains('active')) displayIndustryOrders();
+    if (document.getElementById('searchPage') && document.getElementById('searchPage').classList.contains('active')) searchCrop();
+  }
+
+  function selectLanguageAndProceed(lang) {
+    setLanguage(lang);
+    setTimeout(() => {
+      document.getElementById('languagePage').classList.remove('active');
+      document.getElementById('page1').classList.add('active');
+    }, 100);
+  }
+
+  // Load saved language preference on page load
+  document.addEventListener('DOMContentLoaded', function() {
+    const savedLang = localStorage.getItem('language') || 'en';
+    setLanguage(savedLang);
+  });
+   //Keyboard Enter key handlers
+  function attachEnterKeyListeners() {
+    // Farmer Login Page
+    document.getElementById('fName').addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') sendOTP();
+    });
+    document.getElementById('fPhone').addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') sendOTP();
+    });
+    document.getElementById('fLocation').addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') sendOTP();
+    });
+
+    // OTP Page
+    document.getElementById('otpInput').addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') verifyOTP();
+    });
+
+    // Crop Details Page
+    document.getElementById('cropName').addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') saveCrop();
+    });
+    document.getElementById('cropType').addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') saveCrop();
+    });
+    document.getElementById('cropQty').addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') saveCrop();
+    });
+    document.getElementById('cropPrice').addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') saveCrop();
+    });
+
+    // Industry Login Page
+    document.getElementById('iName').addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') sendIndustryOTP();
+    });
+    document.getElementById('iPhone').addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') sendIndustryOTP();
+    });
+
+    // Scheme Search Page
+    document.getElementById('schemeSearch').addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') filterSchemes();
+    });
+  }
+
+  // Initialize keyboard listeners when page loads
+  document.addEventListener('DOMContentLoaded', attachEnterKeyListeners);
+  // Add enter key functionality
+  document.getElementById('fPhone').addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+      sendOTP();
+    }
+  });
+  document.getElementById('fLocation').addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+      sendOTP();
+    }
+  });
+
+  document.getElementById('otpInput').addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+      verifyOTP();
+    }
+  });
+
+</script>
+
+</body>
+</html>
